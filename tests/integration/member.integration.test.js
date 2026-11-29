@@ -35,7 +35,7 @@ describe('Member integration tests', () => {
         let user, result;
 
         try {
-            const user = await db.User.create({
+            user = await db.User.create({
                 first_name: 'Demo',
                 last_name: 'User',
                 email: 'demouser@gmail.com'
@@ -48,7 +48,6 @@ describe('Member integration tests', () => {
 
         } finally {
             if (user) await user.destroy();
-            if (result) await result.destroy();
         }
     });
 
