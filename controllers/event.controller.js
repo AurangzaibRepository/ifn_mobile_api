@@ -13,7 +13,10 @@ exports.listing = asyncHandler(async(req, res) => {
             .json(responseUtil.getResponse(false, errors.array()));
     }
 
-    const data = await eventService.getListing(req.params.pageNumber, req.query.keyword);
+    const data = await eventService.getListing(
+        parseInt(req.params.pageNumber, 10),
+        req.query.keyword
+    );
 
     return res.status(HTTP_STATUS.OK)
         .json(responseUtil.getResponse(true, null, data));
