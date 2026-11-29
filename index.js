@@ -26,7 +26,4 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 // Error handler
 app.use(errorHandler);
 
-const PORT = process.env.APP_PORT;
-app.listen(PORT, () => {
-    console.log(`App is running on port ${PORT}`);
-});
+module.exports = app;
