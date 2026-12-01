@@ -48,4 +48,49 @@ describe('Events API tests', () => {
             if (user) await user.destroy();
         }
     });
+
+    it('should register user for event successfully', async () => {
+        let user, event, eventRegistration;
+
+        try {
+            user = await db.User.create({
+                firstName: 'Demo',
+                lastName: 'User'
+            });
+
+            event = await db.Event.create({
+                title: 'Test event1',
+                description: 'Test description',
+                start_date: '2020-01-01',
+                end_date: '2020-01-10',
+                createdBy: user.id
+            });
+
+            const response = await request(app)
+                .post('/api/events/register')
+                .send({
+                    event_id: event.id,
+                    user_id: user.id,
+                    first_name: 'Demo',
+                    last_name: 'User',
+                    email: 'demouser@gmail.com',
+                    contact_number: '023432423423'
+                });
+
+            eventRegistration = await db.EventRegistration.findOne({
+                where: {
+                    event_id: event.id
+                }
+            });
+
+            expect(response.status).toBe(200);
+            expect(response.body.status).toBe(true);
+            expect(response.body.message).toBe('Registration completed successfully');
+
+        } finally {
+            if (eventRegistration) await eventRegistration.destroy();
+            if (event) await event.destroy(); 
+            if (user) await user.destroy();
+        }
+    });
 });
