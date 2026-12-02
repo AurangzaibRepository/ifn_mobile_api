@@ -37,4 +37,32 @@ describe('Auth API tests', () => {
             if (user) await user.destroy();
         }
     });
+
+    it('should user login successfully', async () => {
+        let user;
+
+        try {
+            user = await db.User.create({
+                first_name: 'Demo',
+                last_name: 'User',
+                email: 'demouser@gmail.com',
+                password: '12345678'
+            });
+
+            const response = await request(app)
+                .post('/api/auth/login')
+                .send({
+                    email: 'demouser@gmail.com',
+                    password: '12345678'
+                });
+            
+            expect(response.status).toBe(200);
+            expect(response.body.status).toBe(true);
+            expect(response.body.data).not.toBeNull();
+            expect(response.body.data.id).toBe(user.id);
+            expect(response.body.data.email).toBe(user.email);
+        } finally {
+            if (user) await user.destroy();
+        }
+    });
 });
