@@ -52,7 +52,7 @@ exports.processPayment = asyncHandler(async (req, res) => {
     }
 
     // Cloudwatch logs
-    logInfo({
+    /*logInfo({
         event: eventType,
         paymentIntentId: eventData.id,
         model: eventData.metadata?.model,
@@ -60,7 +60,7 @@ exports.processPayment = asyncHandler(async (req, res) => {
         paymentStatus: paymentStatus,
         receiptUrl: receiptUrl || null,
         timestamp: new Date().toISOString()
-    });   
+    });*/   
 
     // Update database
     await db[`${eventData.metadata.model}`].update({

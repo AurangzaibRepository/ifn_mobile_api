@@ -46,16 +46,16 @@ exports.createRecord = async (data) => {
     const booking = await db.BanquetBooking.create(data);
 
     // Make stripe intent
-    const {payment_intent_id, payment_intent} = await stripeService.createIntent('BanquetBooking', booking.id, data.amount);
+    /*const {payment_intent_id, payment_intent} = await stripeService.createIntent('BanquetBooking', booking.id, data.amount);
     await this.updateRecord(booking.id, {
         payment_intent,
         payment_intent_id
-    });
+    });*/
 
     return {
         bookingId: booking.id,
-        paymentIntentId: payment_intent_id,
-        paymentIntent: payment_intent
+        //paymentIntentId: payment_intent_id,
+        //paymentIntent: payment_intent
     };
 }
 
