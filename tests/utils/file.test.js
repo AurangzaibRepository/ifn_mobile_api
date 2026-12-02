@@ -1,9 +1,16 @@
-const fs = require('fs');
-const multer = require('multer');
 const { upload } = require('../../utils/file.util');
-const { json } = require('sequelize');
 
-jest.mock('multer');
+jest.mock('multer', () => {
+    const multer = jest.fn(() => ({
+        single: jest.fn(),
+        array: jest.fn(),
+        fields: jest.fn()
+    }));
+
+    multer.diskStorage = jest.fn((options) => options);
+
+    return multer;
+});
 jest.mock('fs');
 
 describe('File Utilities', () => {
